@@ -68,6 +68,13 @@ app.command("/bum", async ({ command, ack, respond }) => {
   }
 });
 
+app.event("app_mention", async ({ event, say }) => {
+  await say({
+    text: "dont talk to me u bum",
+    thread_ts: event.ts,
+  });
+});
+
 (async () => {
   await app.start(process.env.PORT || 3000);
   app.logger.info("BumBot is up and running!!");
