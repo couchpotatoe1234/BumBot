@@ -1,0 +1,17 @@
+{
+  "name": "bot",
+  "version": "1.0.0",
+  "description": "This is a simple slack bot that welcomes people by insulting them. Additional features include, the more you message in slack, the more it insults you for not having a life. If you message too much, you go on the \"no-life\" list and it sends an hourly ping to you because you will notice it anyways.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@slack/bolt": "^5.2.1",
+    "dotenv": "^18.0.10"
+  }
+}
