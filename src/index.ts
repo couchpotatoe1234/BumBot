@@ -1,11 +1,16 @@
 import { App } from "@slack/bolt";
 import { config } from "dotenv";
+import { VercelReceiver } from "@vercel/slack-bolt";
 
 config();
+
+const receiver = new VercelReceiver();
 
 const app = new App({
   token: process.env.SLACK_BOT_TOKEN!,
   signingSecret: process.env.SLACK_SIGNING_SECRET!,
+  receiver,
+  deferInitialization: true,
 });
 
 const messageCounts: Record<string, number> = {};
@@ -23,11 +28,17 @@ function getTier(count: number) {
   return TIERS.find((t) => count >= t.min) ?? { min: 0, name: "Not a Bum (yet)" };
 }
 
-app.event("member_joined_channel", async ({ event, say }) => {
-  if (event.channel === process.env.CHANNEL_ID) {
-    await say(`HEY ALLLLL <@${event.user}> JUST JOINEDDDD!! WHAT A BUMMM!`);
-  }
-});
+(async () => {
+  app.event('member_joined_channel', async ({ event, say }) => {
+    if (event.channel === process.env.CHANNEL_ID) {
+      await say(`HEY ALLLLL <@${event.user}> JUST JOINEDDDD!! WHAT A BUMMM!`);
+    }
+  });
+
+  await app.start(process.env.PORT || 3000);
+
+  app.logger.info('BOT UP AND RUNNIN');
+})();
 
 app.message(async ({ message, say }) => {
   if (message.subtype || !("user" in message) || !message.user) return;
@@ -75,7 +86,9 @@ app.event("app_mention", async ({ event, say }) => {
   });
 });
 
-(async () => {
-  await app.start(process.env.PORT || 3000);
-  app.logger.info("BumBot is up and running!!");
-})();
+//(async () => {
+  //await app.start(process.env.PORT || 3000);
+  //app.logger.info("BumBot is up and running!!");
+//})();
+
+export default { fetch: receiver.fetch };
