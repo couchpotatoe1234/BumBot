@@ -34,10 +34,6 @@ function getTier(count: number) {
       await say(`HEY ALLLLL <@${event.user}> JUST JOINEDDDD!! WHAT A BUMMM!`);
     }
   });
-
-  await app.start(process.env.PORT || 3000);
-
-  app.logger.info('BOT UP AND RUNNIN');
 })();
 
 app.message(async ({ message, say }) => {
@@ -85,10 +81,5 @@ app.event("app_mention", async ({ event, say }) => {
     thread_ts: event.ts,
   });
 });
-
-//(async () => {
-  //await app.start(process.env.PORT || 3000);
-  //app.logger.info("BumBot is up and running!!");
-//})();
 
 export default { fetch: receiver.fetch };
